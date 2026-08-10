@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-teal-50: #f0fdfc;
+  --color-teal-100: #ccfbf6;
+  --color-teal-200: #99f6ed;
+  --color-teal-300: #5eead8;
+  --color-teal-400: #2dd4c0;
+  --color-teal-500: #0FA7A0;
+  --color-teal-600: #0d9490;
+  --color-teal-700: #0e7975;
+  --color-teal-800: #115f5d;
+  --color-teal-900: #124f4e;
+
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+}
+
+:root {
+  --sidebar-width: 240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f8fafb;
+  color: #111827;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 99px;
+}
+
+/* Toast base */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  animation: slideUp 0.25s ease;
+}
+.toast-success { background: #0FA7A0; color: #fff; }
+.toast-error   { background: #ef4444; color: #fff; }
+.toast-info    { background: #3b82f6; color: #fff; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
