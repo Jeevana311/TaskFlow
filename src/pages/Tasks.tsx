@@ -28,6 +28,10 @@ export default function Tasks() {
     setLoading(true)
     getTasks()
       .then((r) => setTasks(r.data ?? []))
+      .catch(() => {
+        setTasks([])
+        setToast({ msg: 'Unable to load tasks. Please try again.', type: 'error' })
+      })
       .finally(() => setLoading(false))
   }
 

@@ -9,10 +9,12 @@ export default function Profile() {
   const { user } = useAuth()
   const [stats, setStats] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     getStatistics()
       .then((r) => setStats(r.data))
+      .catch(() => setError('Unable to load task statistics. Please try again.'))
       .finally(() => setLoading(false))
   }, [])
 
@@ -28,6 +30,11 @@ export default function Profile() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <h1 className="text-2xl font-700 text-gray-900">Profile</h1>
+      {error && (
+        <div role="alert" className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-xl">
+          {error}
+        </div>
+      )}
 
       {/* Info Card */}
       <div className="bg-white border border-gray-100 rounded-2xl p-8">

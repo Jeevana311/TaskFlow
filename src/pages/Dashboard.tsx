@@ -15,6 +15,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [tasks, setTasks] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     Promise.all([getStatistics(), getTasks()])
@@ -22,6 +23,7 @@ export default function Dashboard() {
         setStats(s.data)
         setTasks(t.data ?? [])
       })
+      .catch(() => setError('Unable to load dashboard data. Please try again.'))
       .finally(() => setLoading(false))
   }, [])
 
@@ -42,6 +44,11 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
+      {error && (
+        <div role="alert" className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-xl">
+          {error}
+        </div>
+      )}
       {/* Header */}
       <div>
         <h1 className="text-2xl font-700 text-gray-900">
